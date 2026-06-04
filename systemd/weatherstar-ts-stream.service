@@ -1,0 +1,15 @@
+[Unit]
+Description=WeatherStar MPEG-TS Stream
+Requires=weatherstar-display.service
+After=network-online.target weatherstar-display.service
+
+[Service]
+Type=simple
+User=jonathan
+WorkingDirectory=/srv/3tbgreen/weather-channel
+ExecStart=/srv/3tbgreen/weather-channel/run-ts-stream.sh
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

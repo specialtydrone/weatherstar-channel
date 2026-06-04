@@ -1,0 +1,14 @@
+[Unit]
+Description=WeatherStar Headless Display
+After=network-online.target
+
+[Service]
+Type=simple
+User=jonathan
+WorkingDirectory=/srv/3tbgreen/weather-channel
+ExecStart=/srv/3tbgreen/weather-channel/run-weatherstar-display.sh
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
