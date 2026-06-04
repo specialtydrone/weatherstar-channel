@@ -8,6 +8,22 @@ HEIGHT="720"
 FPS="30"
 PORT="8090"
 
+echo "Waiting for WeatherStar display to be ready..."
+
+for i in {1..60}; do
+  if DISPLAY="$DISPLAY_ID" xdotool search --onlyvisible --name 'WeatherStar 4000+' >/dev/null 2>&1; then
+    echo "WeatherStar window found."
+    sleep 5
+    break
+  fi
+  sleep 1
+done
+
+if ! DISPLAY="$DISPLAY_ID" xdotool search --onlyvisible --name 'WeatherStar 4000+' >/dev/null 2>&1; then
+  echo "ERROR: WeatherStar window not found on $DISPLAY_ID"
+  exit 1
+fi
+
 exec ffmpeg \
   -f x11grab \
   -video_size "${WIDTH}x${HEIGHT}" \

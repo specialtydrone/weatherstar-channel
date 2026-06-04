@@ -23,6 +23,12 @@ sleep 2
 
 chromium \
   --disable-gpu \
+  --no-first-run \
+  --no-default-browser-check \
+  --disable-session-crashed-bubble \
+  --disable-infobars \
+  --disable-features=TranslateUI \
+  --user-data-dir=/tmp/weatherstar-chromium-profile \
   --window-size="${WIDTH},${HEIGHT}" \
   "$WEATHER_URL" \
   > "$LOG_DIR/chromium.log" 2>&1 &
