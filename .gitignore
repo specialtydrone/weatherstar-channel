@@ -1,0 +1,14 @@
+logs/
+*.pid
+hls/*.ts
+hls/weather*.ts
+weather-video.ts
+weather-channel.ts
+weather-av-test.ts
+audio-test*.m4a
+
+._*
+*.mp4
+weatherstar-*.mp4
+music/
+hls/

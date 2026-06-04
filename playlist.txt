@@ -1,0 +1,2 @@
+file '/srv/3tbgreen/weather-channel/music/track1.mp3'
+file '/srv/3tbgreen/weather-channel/music/track2.mp3'
