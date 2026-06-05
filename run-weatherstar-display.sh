@@ -25,7 +25,6 @@ XVFB_PID="$!"
 sleep 2
 
 chromium \
-  --disable-gpu \
   --no-first-run \
   --no-default-browser-check \
   --disable-session-crashed-bubble \

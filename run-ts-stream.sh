@@ -12,8 +12,8 @@ echo "Waiting for WeatherStar display to be ready..."
 
 for i in {1..60}; do
   if DISPLAY="$DISPLAY_ID" xdotool search --onlyvisible --name 'WeatherStar 4000+' >/dev/null 2>&1; then
-    echo "WeatherStar window found."
-    sleep 5
+    echo "WeatherStar window found. Waiting for display to settle..."
+    sleep 20
     break
   fi
   sleep 1
@@ -28,6 +28,7 @@ exec ffmpeg \
   -f x11grab \
   -video_size "${WIDTH}x${HEIGHT}" \
   -framerate "$FPS" \
+  -draw_mouse 0 \
   -i "$DISPLAY_ID" \
   -stream_loop -1 \
   -f concat \
